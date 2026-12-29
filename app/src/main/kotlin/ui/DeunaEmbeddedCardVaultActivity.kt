@@ -51,7 +51,8 @@ class DeunaEmbeddedCardVaultActivity : ComponentActivity() {
                 //orderToken = orderToken,
                 userToken = userToken,
                 orderPrice = "196.0",
-                currencyCode = "USD"
+                currencyCode = "USD",
+                onFinish = { finish() }
 
             )
         }
@@ -64,7 +65,8 @@ fun CardVaultScreen(
     //orderToken: String,
     userToken: String,
     orderPrice: String,
-    currencyCode: String
+    currencyCode: String,
+    onFinish: () -> Unit = {}
 ){
     val deunaWidget = remember { mutableStateOf<DeunaWidget?>(null) }
 
@@ -72,7 +74,7 @@ fun CardVaultScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(900.dp)
+                .height(600.dp)
         ) {
             AndroidView(
                 modifier = Modifier.fillMaxSize(),
@@ -82,18 +84,23 @@ fun CardVaultScreen(
                             sdkInstance = deunaSDK,
                             //no order token needed for card vault
                             domain = BuildConfig.DEUNA_DOMAIN,
-                            //userToken = userToken,
+                            userToken = userToken,
                             hidePayButton = true,
                             userInfo = UserInfo(
-                                firstName= "John",
-                                lastName= "Doe",
-                              email= "john.doe26@mail.com"),
+                                firstName= " ",
+                                lastName= " ",
+                              email= "euterpe5@snakement.com"),
+                            styleFile = "767c2035-bdf0-11f1-9fe5-0a58a9feac02",
                             callbacks = ElementsCallbacks().apply {
                                 onEventDispatch = { event, data ->
                                     Log.d("DeunaWidget", "Event: $event data: ${data["metadata"]}")
                                 }
                                 onSuccess = { data ->
                                     Log.d("DeunaWidget", "Success:${data["metadata"]}")
+                                    deunaWidget.value?.destroy()
+                                    deunaSDK.close()
+                                    onFinish()
+
 
                                 }
                                 onError = { error ->
@@ -103,12 +110,14 @@ fun CardVaultScreen(
                             widgetExperience = ElementsWidgetExperience( // optional
                                 userExperience = ElementsWidgetExperience.UserExperience(
                                     showSavedCardFlow = false,
-                                    defaultCardFlow = true
+                                    defaultCardFlow = false,
+                                    disableInstallments = true
                                 )
                             ),
                            behavior = mapOf(
-                                "orderPrice" to "",
-                                "currencyCode" to "currencyCode"
+                                //"orderPrice" to "",
+                                //"currencyCode" to "currencyCode",
+                               "onlyCardEnrollment" to true
                            )
                         )
                         build()

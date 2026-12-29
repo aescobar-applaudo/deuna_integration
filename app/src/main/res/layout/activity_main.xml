@@ -19,6 +19,12 @@
         android:text="DEUNA Elements Embedded Widget" />
 
     <Button
+        android:id="@+id/showDeunaEmbeddedPayPalButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DEUNA Elements Embedded (PayPal)" />
+
+    <Button
         android:id="@+id/showDeunaEmbeddedCardVaultButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

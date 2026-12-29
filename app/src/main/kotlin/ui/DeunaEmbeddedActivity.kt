@@ -94,11 +94,12 @@ fun DeunaScreen(
                             orderToken = orderToken,
                             userToken = userToken, // For authenticated users
                             domain = BuildConfig.DEUNA_DOMAIN,
+                            language = "es",
                             userInfo = UserInfo(
                                 firstName = "John",
                                 lastName = "Doe",
-                               // email = "threeds@deuna.com"
-                                email = "euterpe5@snakement.com"
+                                email = "jdoe.2026@yopmail.com"
+                               // email = "euterpe5@snakement.com"
                             ),
                             callbacks = ElementsCallbacks().apply {
                                 onEventDispatch = { event , data ->
@@ -145,7 +146,7 @@ fun DeunaScreen(
                                     Log.e("DeunaWidget", "Error: $error")
                                 }
                                 onInstallmentSelected = { installmentData ->
-                                    Log.d("DeunaWidget", "Installment selected: ${installmentData?.get("metadata")}")
+                                    Log.d("DeunaWidget", "Installment selected: $installmentData")
                                 }
 
 

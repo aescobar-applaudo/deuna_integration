@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import ui.DeunaEmbeddedActivity
+import ui.DeunaEmbededPayPalActivity
 import ui.DeunaEmbeddedCardVaultActivity
 import ui.DeunaNextActionActivity
 import ui.dialog.DeunaPaymentDialog
@@ -36,6 +37,16 @@ class MainActivity : AppCompatActivity() {
                 putExtra("ORDER_TOKEN", BuildConfig.DEUNA_ORDER_TOKEN)
                 putExtra("USER_TOKEN", BuildConfig.DEUNA_USER_TOKEN)
                 //putExtra("USER_TOKEN", "your-user-token-here")
+            }
+            startActivity(intent)
+        }
+
+        val embeddedPayPalButton: Button = findViewById(R.id.showDeunaEmbeddedPayPalButton)
+
+        embeddedPayPalButton.setOnClickListener {
+            val intent = Intent(this, DeunaEmbededPayPalActivity::class.java).apply {
+                putExtra("ORDER_TOKEN", BuildConfig.DEUNA_ORDER_TOKEN)
+                putExtra("USER_TOKEN", BuildConfig.DEUNA_USER_TOKEN)
             }
             startActivity(intent)
         }

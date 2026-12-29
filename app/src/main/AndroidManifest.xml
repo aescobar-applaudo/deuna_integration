@@ -15,6 +15,9 @@
             android:name="ui.DeunaEmbeddedActivity"
             android:exported="false" />
         <activity
+            android:name="ui.DeunaEmbededPayPalActivity"
+            android:exported="false" />
+        <activity
             android:name="ui.DeunaEmbeddedCardVaultActivity"
             android:exported="false" />
         <activity
